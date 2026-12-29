@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Create Account</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col px-4 py-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="flex items-center gap-3 mb-5">
+    <a href="../welcome/Welcome.html" aria-label="Back to Welcome" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <div>
+      <h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Create Account</h1>
+      <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Set up your business automation workspace</p>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col gap-4">
+    <div id="reg-error-banner" hidden class="p-3 rounded-md bg-error-container border border-error/40 text-on-error-container flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-[18px] text-error shrink-0" aria-hidden="true">error</span>
+      <span id="reg-error-text" class="font-body text-body-sm" data-design-text-token="body-sm">Please review the highlighted fields below.</span>
+    </div>
+
+    <form id="register-form" class="flex flex-col gap-3.5" novalidate>
+      <label class="w-full flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+        <input id="reg-name" type="text" value="Rajesh Sharma" placeholder="Rajesh Sharma" required class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      </label>
+
+      <label class="w-full flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Business Name</span>
+        <input id="reg-biz" type="text" value="Sharma Electronics" placeholder="Sharma Electronics" required class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      </label>
+
+      <label class="w-full flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+        <input id="reg-email" type="email" value="rajesh@sharmaelectronics.in" placeholder="rajesh@sharmaelectronics.in" inputmode="email" required class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      </label>
+
+      <label class="w-full flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Mobile Number</span>
+        <div class="flex items-center gap-2">
+          <span class="min-h-[48px] px-3.5 rounded-md bg-surface border border-outline flex items-center font-mono text-mono-md text-on-surface shrink-0">+91</span>
+          <input id="reg-phone" type="tel" value="98204 51230" placeholder="98204 51230" inputmode="numeric" required class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface placeholder:text-on-surface-muted font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </div>
+      </label>
+
+      <label class="w-full flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+        <div class="relative flex items-center">
+          <input id="reg-password" type="password" value="Adsscope@2026" placeholder="Minimum 8 characters" required class="w-full min-h-[48px] pl-4 pr-12 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+          <button type="button" onclick="toggleRegPassword(&#39;reg-password&#39;, this)" aria-label="Show password" class="absolute right-2 w-9 h-9 rounded-sm flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+      </label>
+
+      <label class="w-full flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Confirm Password</span>
+        <div class="relative flex items-center">
+          <input id="reg-confirm" type="password" value="Adsscope@2026" placeholder="Re-enter password" required class="w-full min-h-[48px] pl-4 pr-12 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+          <button type="button" onclick="toggleRegPassword(&#39;reg-confirm&#39;, this)" aria-label="Show confirm password" class="absolute right-2 w-9 h-9 rounded-sm flex items-center justify-center text-on-surface-muted hover:text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+          </button>
+        </div>
+        <span id="reg-mismatch-err" hidden class="font-body text-body-sm text-error" data-design-text-token="body-sm">Passwords do not match.</span>
+      </label>
+
+      <label class="inline-flex items-start gap-2.5 pt-1 cursor-pointer">
+        <input id="reg-terms" type="checkbox" checked required class="mt-0.5 w-4 h-4 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+        <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          I agree to the <a href="../legal-support/LegalSupport.html" class="text-on-surface underline">Terms &amp; Conditions</a> and <a href="../legal-support/LegalSupport.html" class="text-on-surface underline">Privacy Policy</a>.
+        </span>
+      </label>
+
+      <a href="../email-verification/EmailVerification.html" onclick="return validateRegister(event)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="mt-2 inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change">
+        <span data-design-text-token="label-lg">Create Account</span>
+      </a>
+    </form>
+
+    <p class="text-center font-body text-body-md text-on-surface-muted py-2" data-design-text-token="body-md">
+      Already have an account?
+      <a href="../login/Login.html" class="font-label text-label-lg text-secondary hover:underline">Login</a>
+    </p>
+  </main>
+
+  <script>
+    function toggleRegPassword(id, btn) {
+      var input = document.getElementById(id);
+      var icon = btn.querySelector('.material-symbols-outlined');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+        btn.setAttribute('aria-label', 'Hide password');
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+        btn.setAttribute('aria-label', 'Show password');
+      }
+    }
+
+    function validateRegister(e) {
+      var p1 = document.getElementById('reg-password').value;
+      var p2 = document.getElementById('reg-confirm').value;
+      var terms = document.getElementById('reg-terms').checked;
+      var name = document.getElementById('reg-name').value.trim();
+      var email = document.getElementById('reg-email').value.trim();
+      var mismatch = p1 !== p2 || p1.length < 8;
+      document.getElementById('reg-mismatch-err').hidden = (p1 === p2);
+      if (!name || !email || mismatch || !terms) {
+        document.getElementById('reg-error-text').textContent = !terms
+          ? 'Please agree to the Terms & Privacy Policy.'
+          : (p1 !== p2 ? 'Passwords do not match.' : 'Please complete all required fields.');
+        document.getElementById('reg-error-banner').hidden = false;
+        e.preventDefault();
+        return false;
+      }
+      document.getElementById('reg-error-banner').hidden = true;
+      return true;
+    }
+  </script>
+
+
+</body></html>

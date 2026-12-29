@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Profile &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-4 flex items-center justify-between gap-3">
+    <h1 class="font-headline text-headline-md text-on-background" data-design-text-token="headline-md">Profile &amp; Settings</h1>
+    <a href="../notification-settings/NotificationSettings.html" aria-label="Notification Settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+    </a>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-5">
+    <!-- User Profile Card -->
+    <section class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-4">
+      <div class="flex items-start gap-3.5">
+        <div class="w-16 h-16 rounded-full overflow-hidden border-2 border-primary/50 shrink-0">
+          <img src="images/image_1.png" alt="Rajesh Sharma" class="w-full h-full object-cover">
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-on-surface truncate">Rajesh Sharma</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Active</span>
+          </div>
+          <p class="font-body text-body-sm text-secondary mt-0.5">Sharma Electronics</p>
+          <p class="font-body text-body-sm text-on-surface-muted truncate mt-0.5">rajesh@sharmaelectronics.in</p>
+          <p class="font-mono text-body-sm text-on-surface-muted mt-0.5">+91 98204 51230</p>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-outline-variant text-body-sm">
+        <span class="text-on-surface-muted">Account created: <span class="text-on-surface font-medium">14 Aug 2026</span></span>
+        <span class="text-secondary font-label text-label-sm">Verified</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="../edit-profile/EditProfile.html" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+          <span>Edit Profile</span>
+        </a>
+        <a href="../account-security/AccountSecurity.html" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock_reset</span>
+          <span>Change Password</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Subscription Summary -->
+    <a href="../usage/Usage.html" class="p-4 rounded-lg bg-primary-container border border-primary/40 flex items-center justify-between gap-3 hover:opacity-95">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-md bg-primary/20 border border-primary/40 flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-on-primary-container text-[22px]" aria-hidden="true">workspace_premium</span>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-title text-title-md text-on-primary-container">Standard Plan</span>
+            <span class="font-mono text-label-sm text-secondary">₹499/mo</span>
+          </div>
+          <p class="font-body text-body-sm text-on-primary-container/80 truncate">320 / 500 SMS used · Renews 01 Jan 2027</p>
+        </div>
+      </div>
+      <span class="material-symbols-outlined text-on-primary-container text-[20px] shrink-0" aria-hidden="true">chevron_right</span>
+    </a>
+
+    <!-- Business & Preferences -->
+    <section class="flex flex-col gap-2">
+      <span class="font-label text-label-md text-on-surface-muted px-1">Business &amp; Preferences</span>
+      <div class="rounded-lg bg-surface border border-outline-variant divide-y divide-outline-variant">
+        <a href="../business-info/BusinessInfo.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated min-h-[56px]">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">storefront</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Business Settings</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Logo, hours, IST timezone &amp; signature</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../notification-settings/NotificationSettings.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated min-h-[56px]">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">notifications_active</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Notification Settings</span>
+              <span class="font-body text-body-sm text-on-surface-muted">SMS, WhatsApp, calls &amp; billing alerts</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../account-security/AccountSecurity.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated min-h-[56px]">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">security</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Account &amp; Security</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Password, email &amp; login security</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Device & Automation Permissions -->
+    <section class="flex flex-col gap-2">
+      <span class="font-label text-label-md text-on-surface-muted px-1">Device &amp; Permissions</span>
+      <div class="rounded-lg bg-surface border border-outline-variant">
+        <a href="../android-permissions/AndroidPermissions.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated min-h-[56px]">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-warning text-[22px]" aria-hidden="true">android</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Permissions &amp; Device Status</span>
+              <span class="font-body text-body-sm text-on-surface-muted">SMS, Phone, Contacts &amp; Battery optimization</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Support & About -->
+    <section class="flex flex-col gap-2">
+      <span class="font-label text-label-md text-on-surface-muted px-1">Support &amp; App Info</span>
+      <div class="rounded-lg bg-surface border border-outline-variant divide-y divide-outline-variant">
+        <a href="../help-support/HelpSupport.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated min-h-[56px]">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">support_agent</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Help &amp; Support</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Guides, FAQs &amp; support tickets</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+        <a href="../about/AboutAdsscope.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated min-h-[56px]">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-on-surface-muted text-[22px]" aria-hidden="true">info</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">About Adsscope</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Version, privacy, terms &amp; account actions</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Logout -->
+    <button type="button" onclick="document.getElementById(&#39;logout-modal&#39;).hidden=false" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-error-container border border-error/40 text-on-error-container font-label text-label-lg flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+      <span>Logout</span>
+    </button>
+  </main>
+
+  <!-- Logout Confirmation -->
+  <div id="logout-modal" hidden class="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-xs p-5 rounded-xl bg-surface border border-outline flex flex-col gap-4">
+      <h2 class="font-headline text-title-lg text-on-surface">Logout of Adsscope?</h2>
+      <p class="font-body text-body-md text-on-surface-muted">Your active automations will continue running on connected channels.</p>
+      <div class="flex items-center justify-end gap-2">
+        <button type="button" onclick="document.getElementById(&#39;logout-modal&#39;).hidden=true" class="min-h-[44px] px-4 py-2 rounded-md bg-surface-elevated text-on-surface font-label text-label-md">Cancel</button>
+        <a href="../login/Login.html" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-error-container text-on-error-container font-label text-label-md">Logout</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Bar -->
+  <nav aria-label="Primary" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant px-1 py-2 grid grid-cols-5">
+    <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+    </a>
+    <a href="../automations/Automations.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bolt</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Automations</span>
+    </a>
+    <a href="../activity/Activity.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Activity</span>
+    </a>
+    <a href="../usage/Usage.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Usage</span>
+    </a>
+    <a href="../profile/Profile.html" class="flex flex-col items-center justify-center gap-1 py-1 text-secondary">
+      <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+    </a>
+  </nav>
+
+
+</body></html>

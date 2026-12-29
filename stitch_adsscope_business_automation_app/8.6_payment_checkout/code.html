@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Payment Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="../plan-comparison/PlanComparison.html" aria-label="Back to Pricing Plans" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-lg text-on-background">Payment Checkout</h1>
+    </div>
+    <span class="px-2.5 py-1 rounded-full bg-surface border border-outline-variant font-label text-label-sm text-secondary">Demo Mode</span>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-5">
+    <!-- Checkout Form View -->
+    <div id="checkout-view" class="flex flex-col gap-5">
+      <!-- Order Summary Card -->
+      <section class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+          <div>
+            <span class="font-label text-label-sm text-secondary uppercase tracking-wider">Selected Plan</span>
+            <h2 class="font-title text-title-lg text-on-surface mt-0.5">Standard Plan (Monthly)</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">500 SMS credits • WhatsApp &amp; Call automation</p>
+          </div>
+          <a href="../plan-comparison/PlanComparison.html" class="font-label text-label-md text-secondary">Change</a>
+        </div>
+
+        <div class="flex flex-col gap-2 text-body-md">
+          <div class="flex items-center justify-between">
+            <span class="text-on-surface-muted">Plan Price</span>
+            <span class="font-mono text-on-surface tabular-nums">₹499.00</span>
+          </div>
+          <div id="discount-row" class="flex items-center justify-between" hidden>
+            <span class="text-secondary">Coupon Discount (<span id="applied-code">SAVE50</span>)</span>
+            <span id="discount-val" class="font-mono text-secondary tabular-nums">-₹50.00</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-on-surface-muted">GST (18% Demo)</span>
+            <span id="gst-val" class="font-mono text-on-surface tabular-nums">₹89.82</span>
+          </div>
+          <div class="flex items-center justify-between pt-2.5 border-t border-outline-variant">
+            <span class="font-title text-title-md text-on-surface">Total Payable</span>
+            <span id="total-val" class="font-headline text-headline-md text-on-surface tabular-nums">₹588.82</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Coupon Code -->
+      <section class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2.5">
+        <label for="coupon-input" class="font-title text-title-md text-on-surface">Have a Coupon Code?</label>
+        <div class="flex gap-2">
+          <input id="coupon-input" type="text" placeholder="Try SAVE50" class="flex-1 min-h-[44px] px-3 rounded-md bg-surface-subtle border border-outline text-on-surface placeholder:text-on-surface-muted font-body text-body-md uppercase">
+          <button id="apply-coupon-btn" type="button" class="min-h-[44px] px-4 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md hover:bg-primary hover:text-on-primary">Apply</button>
+        </div>
+        <p id="coupon-msg" class="font-body text-body-sm text-on-surface-muted">Demo code: <span class="font-mono text-secondary">SAVE50</span> for ₹50 off.</p>
+      </section>
+
+      <!-- Payment Methods -->
+      <section class="flex flex-col gap-3">
+        <h3 class="font-title text-title-md text-on-surface">Select Payment Method</h3>
+        <div class="flex flex-col gap-2.5" role="radiogroup" aria-label="Payment method">
+          <label class="p-4 rounded-lg bg-primary-container/50 border border-primary flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">qr_code_2</span>
+              <div>
+                <span class="font-title text-title-md text-on-surface block">UPI (GPay, PhonePe, Paytm)</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Instant verification • Zero fee</span>
+              </div>
+            </div>
+            <input type="radio" name="pay-method" value="upi" checked class="w-5 h-5 text-primary bg-surface border-outline focus:ring-primary">
+          </label>
+
+          <label class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-on-surface-muted text-[22px]" aria-hidden="true">credit_card</span>
+              <div>
+                <span class="font-title text-title-md text-on-surface block">Credit / Debit Card</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Visa, Mastercard, RuPay</span>
+              </div>
+            </div>
+            <input type="radio" name="pay-method" value="card" class="w-5 h-5 text-primary bg-surface border-outline focus:ring-primary">
+          </label>
+
+          <label class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-on-surface-muted text-[22px]" aria-hidden="true">account_balance</span>
+              <div>
+                <span class="font-title text-title-md text-on-surface block">Net Banking</span>
+                <span class="font-body text-body-sm text-on-surface-muted">HDFC, ICICI, SBI, Axis &amp; more</span>
+              </div>
+            </div>
+            <input type="radio" name="pay-method" value="netbanking" class="w-5 h-5 text-primary bg-surface border-outline focus:ring-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Pay Button & Security Info -->
+      <section class="flex flex-col gap-3">
+        <button id="pay-now-btn" type="button" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span>
+          <span id="pay-btn-text">Pay Now • ₹588.82</span>
+        </button>
+        <div class="flex items-center justify-center gap-2 text-body-sm text-on-surface-muted text-center">
+          <span class="material-symbols-outlined text-secondary text-[16px]" aria-hidden="true">verified_user</span>
+          <span>256-bit SSL secured • Visual prototype (no real charge)</span>
+        </div>
+      </section>
+    </div>
+
+    <!-- Interactive Payment Result States (Processing / Success / Failed) -->
+    <section class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-title text-title-md text-on-surface">Preview Payment States</h3>
+        <span class="font-body text-body-sm text-on-surface-muted">Interactive demo</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button type="button" data-pstate="processing" class="pstate-btn min-h-[44px] px-2 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-sm">Processing</button>
+        <button type="button" data-pstate="success" class="pstate-btn min-h-[44px] px-2 py-2 rounded-md bg-success-container text-on-success-container font-label text-label-sm">Success</button>
+        <button type="button" data-pstate="failed" class="pstate-btn min-h-[44px] px-2 py-2 rounded-md bg-error-container text-on-error-container font-label text-label-sm">Failed</button>
+      </div>
+
+      <!-- State Card Output -->
+      <div id="state-output" class="p-4 rounded-md bg-surface-subtle border border-outline-variant flex flex-col items-center text-center gap-2.5" hidden>
+        <div id="state-icon-wrap" class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+          <span id="state-icon" class="material-symbols-outlined text-on-primary-container text-[24px]" aria-hidden="true">hourglass_top</span>
+        </div>
+        <h4 id="state-title" class="font-title text-title-lg text-on-surface">Processing Payment...</h4>
+        <p id="state-desc" class="font-body text-body-sm text-on-surface-muted">Confirming your ₹588.82 UPI payment with your bank.</p>
+        <div id="state-actions" class="w-full flex flex-col gap-2 pt-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let basePrice = 499;
+    let discount = 0;
+
+    const couponInput = document.getElementById('coupon-input');
+    const applyBtn = document.getElementById('apply-coupon-btn');
+    const discountRow = document.getElementById('discount-row');
+    const appliedCode = document.getElementById('applied-code');
+    const discountVal = document.getElementById('discount-val');
+    const gstVal = document.getElementById('gst-val');
+    const totalVal = document.getElementById('total-val');
+    const payBtnText = document.getElementById('pay-btn-text');
+    const couponMsg = document.getElementById('coupon-msg');
+
+    function recalc() {
+      const subtotal = Math.max(0, basePrice - discount);
+      const gst = +(subtotal * 0.18).toFixed(2);
+      const total = +(subtotal + gst).toFixed(2);
+      gstVal.textContent = `₹${gst.toFixed(2)}`;
+      totalVal.textContent = `₹${total.toFixed(2)}`;
+      payBtnText.textContent = `Pay Now • ₹${total.toFixed(2)}`;
+      return total.toFixed(2);
+    }
+
+    applyBtn.addEventListener('click', () => {
+      const code = couponInput.value.trim().toUpperCase();
+      if (code === 'SAVE50') {
+        discount = 50;
+        discountRow.hidden = false;
+        appliedCode.textContent = 'SAVE50';
+        discountVal.textContent = '-₹50.00';
+        couponMsg.textContent = 'Coupon SAVE50 applied! ₹50.00 saved.';
+        couponMsg.className = 'font-body text-body-sm text-secondary';
+      } else if (!code) {
+        discount = 0;
+        discountRow.hidden = true;
+        couponMsg.textContent = 'Demo code: SAVE50 for ₹50 off.';
+        couponMsg.className = 'font-body text-body-sm text-on-surface-muted';
+      } else {
+        discount = 0;
+        discountRow.hidden = true;
+        couponMsg.textContent = 'Invalid demo code. Try SAVE50.';
+        couponMsg.className = 'font-body text-body-sm text-on-error-container';
+      }
+      recalc();
+    });
+
+    const stateOutput = document.getElementById('state-output');
+    const stateIconWrap = document.getElementById('state-icon-wrap');
+    const stateIcon = document.getElementById('state-icon');
+    const stateTitle = document.getElementById('state-title');
+    const stateDesc = document.getElementById('state-desc');
+    const stateActions = document.getElementById('state-actions');
+
+    function showPaymentState(type) {
+      const total = recalc();
+      stateOutput.hidden = false;
+      if (type === 'processing') {
+        stateIconWrap.className = 'w-12 h-12 rounded-full bg-primary-container flex items-center justify-center';
+        stateIcon.textContent = 'hourglass_top';
+        stateIcon.className = 'material-symbols-outlined text-on-primary-container text-[24px]';
+        stateTitle.textContent = 'Processing Payment...';
+        stateDesc.textContent = `Confirming your ₹${total} payment. Please do not close this screen.`;
+        stateActions.innerHTML = '';
+      } else if (type === 'success') {
+        stateIconWrap.className = 'w-12 h-12 rounded-full bg-success-container flex items-center justify-center';
+        stateIcon.textContent = 'check_circle';
+        stateIcon.className = 'material-symbols-outlined text-on-success-container text-[24px]';
+        stateTitle.textContent = 'Payment Successful!';
+        stateDesc.textContent = `₹${total} paid for Standard Plan. Invoice #ADS-2026-001 is ready.`;
+        stateActions.innerHTML = `
+          <a href="../usage/Usage.html" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Go to My Subscription</a>
+          <a href="../payment-history/PaymentHistory.html" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-surface border border-outline text-on-surface font-label text-label-md">View Invoice</a>
+        `;
+      } else if (type === 'failed') {
+        stateIconWrap.className = 'w-12 h-12 rounded-full bg-error-container flex items-center justify-center';
+        stateIcon.textContent = 'error';
+        stateIcon.className = 'material-symbols-outlined text-on-error-container text-[24px]';
+        stateTitle.textContent = 'Payment Failed';
+        stateDesc.textContent = `Your ₹${total} transaction could not be completed. No amount was deducted.`;
+        stateActions.innerHTML = `
+          <button type="button" onclick="showPaymentState('processing')" class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Retry Payment</button>
+        `;
+      }
+      stateOutput.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('pay-now-btn').addEventListener('click', () => {
+      showPaymentState('processing');
+      setTimeout(() => showPaymentState('success'), 900);
+    });
+
+    document.querySelectorAll('.pstate-btn').forEach((btn) => {
+      btn.addEventListener('click', () => showPaymentState(btn.dataset.pstate));
+    });
+  </script>
+
+
+</body></html>

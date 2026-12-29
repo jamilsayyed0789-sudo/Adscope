@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — WhatsApp Message History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="../whatsapp-dashboard/WhatsappDashboard.html" aria-label="Back to WhatsApp Dashboard" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-headline text-title-lg text-on-background">Message History</h1>
+        <p class="font-mono text-body-sm text-secondary">1,280 sent this month</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-4">
+    <!-- Filters -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-1">
+      <button type="button" onclick="filterHistory(&#39;all&#39;, this)" class="hist-filter px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">All</button>
+      <button type="button" onclick="filterHistory(&#39;sent&#39;, this)" class="hist-filter px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-muted font-label text-label-md shrink-0">Sent</button>
+      <button type="button" onclick="filterHistory(&#39;delivered&#39;, this)" class="hist-filter px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-muted font-label text-label-md shrink-0">Delivered</button>
+      <button type="button" onclick="filterHistory(&#39;failed&#39;, this)" class="hist-filter px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-muted font-label text-label-md shrink-0">Failed</button>
+    </div>
+
+    <!-- Log 1: Read (Delivered) -->
+    <article data-state="delivered" class="hist-item p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-mono text-title-md text-on-surface">+91 98112 •••19</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Read</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">&#34;Namaste! Welcome to Sharma Electronics. Reply 1 for Product Catalog...&#34;</p>
+      <div class="flex items-center justify-between pt-2 border-t border-outline-variant text-body-sm text-on-surface-muted">
+        <span class="text-secondary">Category: Service</span>
+        <span>Today, 10:42 AM</span>
+      </div>
+    </article>
+
+    <!-- Log 2: Delivered -->
+    <article data-state="delivered" class="hist-item p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-mono text-title-md text-on-surface">+91 99201 •••10</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Delivered</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">&#34;Hi Amit, your order #SE-4092 at Sharma Electronics is confirmed.&#34;</p>
+      <div class="flex items-center justify-between pt-2 border-t border-outline-variant text-body-sm text-on-surface-muted">
+        <span class="text-secondary">Category: Utility</span>
+        <span>Today, 9:50 AM</span>
+      </div>
+    </article>
+
+    <!-- Log 3: Sent -->
+    <article data-state="sent" class="hist-item p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-mono text-title-md text-on-surface">+91 98234 •••55</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Sent</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">&#34;Our store is currently closed (10:00 AM – 8:30 PM). We will reply tomorrow.&#34;</p>
+      <div class="flex items-center justify-between pt-2 border-t border-outline-variant text-body-sm text-on-surface-muted">
+        <span class="text-secondary">Category: Service</span>
+        <span>Yesterday, 9:15 PM</span>
+      </div>
+    </article>
+
+    <!-- Log 4: Failed -->
+    <article data-state="failed" class="hist-item p-4 rounded-lg bg-surface border border-error/40 flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-mono text-title-md text-on-surface">+91 97654 •••82</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Failed</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">&#34;Festive Sale at Sharma Electronics! Get up to 20% off on LED TVs...&#34;</p>
+      <div class="flex items-center justify-between pt-2 border-t border-outline-variant text-body-sm text-on-surface-muted">
+        <span class="text-on-error-container">Category: Marketing · Undeliverable</span>
+        <span>Yesterday, 6:10 PM</span>
+      </div>
+    </article>
+  </main>
+
+  <script>
+    function filterHistory(state, btn) {
+      document.querySelectorAll('.hist-filter').forEach(function (b) {
+        b.className = 'hist-filter px-3.5 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-muted font-label text-label-md shrink-0';
+      });
+      btn.className = 'hist-filter px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0';
+      document.querySelectorAll('.hist-item').forEach(function (item) {
+        item.hidden = !(state === 'all' || item.getAttribute('data-state') === state);
+      });
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Billing History</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex items-center gap-3">
+    <a href="../usage/Usage.html" aria-label="Back to My Subscription" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <div>
+      <h1 class="font-headline text-title-lg text-on-background">Billing History</h1>
+      <p class="font-body text-body-sm text-on-surface-muted">Invoices &amp; receipts</p>
+    </div>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-4">
+    <div id="pdf-toast" hidden class="p-3 rounded-lg bg-secondary-container text-on-secondary-container font-body text-body-sm">
+      Invoice PDF prepared in demo mode.
+    </div>
+
+    <!-- Invoice 1: Paid -->
+    <article class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="font-mono text-title-md text-on-surface block">#ADS-2026-001</span>
+          <span class="font-body text-body-sm text-on-surface-muted">01 December 2026 · Standard Plan</span>
+        </div>
+        <div class="flex flex-col items-end gap-1">
+          <span class="font-headline text-title-md text-on-surface tabular-nums">₹499</span>
+          <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Paid</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+        <button type="button" onclick="downloadPdf(&#39;#ADS-2026-001&#39;)" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md">Download PDF</button>
+        <button type="button" onclick="openInvoice(&#39;#ADS-2026-001&#39;, &#39;01 December 2026&#39;, &#39;Paid&#39;)" class="min-h-[44px] px-3 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">View Invoice</button>
+      </div>
+    </article>
+
+    <!-- Invoice 2: Pending -->
+    <article class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="font-mono text-title-md text-on-surface block">#ADS-2026-002</span>
+          <span class="font-body text-body-sm text-on-surface-muted">01 January 2027 · Standard Plan</span>
+        </div>
+        <div class="flex flex-col items-end gap-1">
+          <span class="font-headline text-title-md text-on-surface tabular-nums">₹499</span>
+          <span class="px-2 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-outline-variant">
+        <button type="button" onclick="downloadPdf(&#39;#ADS-2026-002&#39;)" class="min-h-[44px] px-3 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md">Download PDF</button>
+        <button type="button" onclick="openInvoice(&#39;#ADS-2026-002&#39;, &#39;01 January 2027&#39;, &#39;Pending&#39;)" class="min-h-[44px] px-3 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">View Invoice</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- Invoice Details Modal -->
+  <div id="inv-modal" hidden class="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-xs p-5 rounded-xl bg-surface border border-outline flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 id="inv-id" class="font-mono text-title-lg text-on-surface">#ADS-2026-001</h2>
+        <button type="button" onclick="document.getElementById(&#39;inv-modal&#39;).hidden=true" class="w-8 h-8 rounded-full bg-surface-elevated text-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-1.5 text-body-sm">
+        <div class="flex justify-between"><span class="text-on-surface-muted">Date</span><span id="inv-date" class="text-on-surface">01 December 2026</span></div>
+        <div class="flex justify-between"><span class="text-on-surface-muted">Plan</span><span class="text-on-surface">Standard Plan</span></div>
+        <div class="flex justify-between"><span class="text-on-surface-muted">Base Amount</span><span class="text-on-surface">₹422.88</span></div>
+        <div class="flex justify-between"><span class="text-on-surface-muted">GST (18% Demo)</span><span class="text-on-surface">₹76.12</span></div>
+        <div class="flex justify-between pt-2 border-t border-outline-variant font-medium"><span class="text-on-surface">Total</span><span class="text-secondary">₹499.00</span></div>
+        <div class="flex justify-between"><span class="text-on-surface-muted">Status</span><span id="inv-status" class="text-on-surface">Paid</span></div>
+      </div>
+      <a href="../checkout/Checkout.html" class="mt-2 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Pay / Renew</a>
+    </div>
+  </div>
+
+  <script>
+    function downloadPdf(id) {
+      var t = document.getElementById('pdf-toast');
+      t.textContent = 'Invoice ' + id + ' PDF ready (demo).';
+      t.hidden = false;
+    }
+    function openInvoice(id, date, status) {
+      document.getElementById('inv-id').textContent = id;
+      document.getElementById('inv-date').textContent = date;
+      document.getElementById('inv-status').textContent = status;
+      document.getElementById('inv-modal').hidden = false;
+    }
+  </script>
+
+
+</body></html>

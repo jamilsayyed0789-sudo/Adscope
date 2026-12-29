@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col justify-between px-4 py-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="flex items-center justify-between">
+    <a href="../onboarding-welcome/OnboardingWelcome.html" aria-label="Back to Welcome" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <span id="slide-counter" class="font-mono text-label-sm text-on-surface-muted">1 / 3</span>
+    <a href="../setup-business/SetupBusiness.html" class="px-3 py-1.5 rounded-full text-on-surface-muted hover:text-on-surface font-label text-label-md">Skip</a>
+  </header>
+
+  <!-- Swipeable Slides Viewport -->
+  <main id="slides-viewport" class="overflow-hidden my-auto py-4 touch-pan-y">
+    <div id="slides-track" class="flex transition-transform duration-surface-enter ease-surface-enter" style="transform: translateX(0%);">
+      <!-- Slide 1: SMS Automation -->
+      <section class="w-full shrink-0 px-1 flex flex-col gap-5">
+        <div class="p-4 rounded-xl bg-surface border border-outline-variant flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">SMS Preview</span>
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">sms</span>
+          </div>
+          <div class="p-3 rounded-lg bg-surface-subtle border border-outline-variant self-start max-w-[85%]">
+            <span class="font-label text-label-sm text-on-surface-muted block">Customer (+91 98765 43210)</span>
+            <p class="font-body text-body-sm text-on-surface mt-0.5">&#34;Hi, is your shop open today?&#34;</p>
+          </div>
+          <div class="p-3 rounded-lg bg-primary-container border border-primary/40 self-end max-w-[88%]">
+            <span class="font-label text-label-sm text-secondary block">Adsscope Auto-Reply</span>
+            <p class="font-body text-body-sm text-on-primary-container mt-0.5">&#34;Yes! Sharma Electronics is open Mon–Sat, 10 AM – 8:30 PM. Visit us or call anytime.&#34;</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 text-center px-2">
+          <h1 class="font-headline text-headline-lg text-on-background">Automatic SMS Replies</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Respond instantly to incoming customer texts, inquiries, and after-hours messages without lifting a finger.</p>
+        </div>
+      </section>
+
+      <!-- Slide 2: WhatsApp Automation -->
+      <section class="w-full shrink-0 px-1 flex flex-col gap-5">
+        <div class="p-4 rounded-xl bg-surface border border-outline-variant flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">WhatsApp Business</span>
+            <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">chat</span>
+          </div>
+          <div class="p-3 rounded-lg bg-surface-subtle border border-outline-variant flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">verified</span>
+            <span class="font-body text-body-sm text-on-surface">Official Meta WhatsApp Business Platform</span>
+          </div>
+          <div class="p-3 rounded-lg bg-secondary-container/40 border border-secondary/40">
+            <span class="font-label text-label-sm text-secondary block">Approved Welcome Template</span>
+            <p class="font-body text-body-sm text-on-surface mt-0.5">&#34;Hello! Thanks for messaging Sharma Electronics. Reply 1 for Store Timings or 2 for Service Status.&#34;</p>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted">Note: Approved templates and Meta messaging rules apply.</p>
+        </div>
+
+        <div class="flex flex-col gap-2 text-center px-2">
+          <h1 class="font-headline text-headline-lg text-on-background">WhatsApp Business Platform</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Connect your eligible WhatsApp Business account securely through Meta—no QR-code scanning required.</p>
+        </div>
+      </section>
+
+      <!-- Slide 3: Call Automation -->
+      <section class="w-full shrink-0 px-1 flex flex-col gap-5">
+        <div class="p-4 rounded-xl bg-surface border border-outline-variant flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Supported Call Events</span>
+            <span class="material-symbols-outlined text-warning text-[22px]" aria-hidden="true">call</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-on-surface">Incoming Call</span>
+            <span class="px-2.5 py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-on-surface">Missed Call</span>
+            <span class="px-2.5 py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-on-surface">Rejected Call</span>
+            <span class="px-2.5 py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-on-surface">Outgoing Call</span>
+            <span class="px-2.5 py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-sm text-on-surface">Unanswered Call</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted">Android permissions and device compatibility are required for call-event detection.</p>
+        </div>
+
+        <div class="flex flex-col gap-2 text-center px-2">
+          <h1 class="font-headline text-headline-lg text-on-background">Smart Call Follow-Ups</h1>
+          <p class="font-body text-body-md text-on-surface-muted">Turn missed, rejected, or unanswered calls into instant SMS or WhatsApp follow-ups so leads never go cold.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Dots & Navigation Buttons -->
+  <footer class="flex flex-col gap-4">
+    <div class="flex items-center justify-center gap-2" aria-label="Slide indicators">
+      <button type="button" data-slide="0" class="slide-dot w-6 h-2 rounded-full bg-primary transition-all"></button>
+      <button type="button" data-slide="1" class="slide-dot w-2 h-2 rounded-full bg-outline transition-all"></button>
+      <button type="button" data-slide="2" class="slide-dot w-2 h-2 rounded-full bg-outline transition-all"></button>
+    </div>
+
+    <div class="flex gap-2.5">
+      <button id="next-btn" type="button" class="flex-1 min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-2">
+        <span>Next</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+      <a id="start-btn" href="../setup-business/SetupBusiness.html" hidden class="flex-1 min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-2">
+        <span>Get Started</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    let current = 0;
+    const total = 3;
+    const track = document.getElementById('slides-track');
+    const counter = document.getElementById('slide-counter');
+    const dots = document.querySelectorAll('.slide-dot');
+    const nextBtn = document.getElementById('next-btn');
+    const startBtn = document.getElementById('start-btn');
+    const viewport = document.getElementById('slides-viewport');
+
+    function goTo(idx) {
+      current = Math.max(0, Math.min(total - 1, idx));
+      track.style.transform = `translateX(-${current * 100}%)`;
+      counter.textContent = `${current + 1} / ${total}`;
+      dots.forEach((d, i) => {
+        d.className = i === current
+          ? 'slide-dot w-6 h-2 rounded-full bg-primary transition-all'
+          : 'slide-dot w-2 h-2 rounded-full bg-outline transition-all';
+      });
+      nextBtn.hidden = current === total - 1;
+      startBtn.hidden = current !== total - 1;
+    }
+
+    nextBtn.addEventListener('click', () => goTo(current + 1));
+    dots.forEach((d) => d.addEventListener('click', () => goTo(Number(d.dataset.slide))));
+
+    let startX = 0;
+    viewport.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+    viewport.addEventListener('touchend', (e) => {
+      const diff = startX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+    }, { passive: true });
+  </script>
+
+
+</body></html>

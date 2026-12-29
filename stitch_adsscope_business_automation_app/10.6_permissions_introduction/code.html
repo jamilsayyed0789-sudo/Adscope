@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Let&#39;s Configure Your Device</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex flex-col gap-2.5">
+    <div class="flex items-center justify-between">
+      <a href="../setup-channels/SetupChannels.html" aria-label="Back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-mono text-label-sm text-secondary">Step 3 of 5</span>
+      <a href="../setup-whatsapp/SetupWhatsapp.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Skip</a>
+    </div>
+    <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden">
+      <div class="h-full rounded-full bg-primary w-[60%]"></div>
+    </div>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-4">
+    <div>
+      <h1 class="font-headline text-headline-lg text-on-background">Let&#39;s Configure Your Device</h1>
+      <p class="font-body text-body-md text-on-surface-muted mt-1">Adsscope needs Android system permissions to detect SMS and call events. The Android OS will prompt you for each permission.</p>
+    </div>
+
+    <!-- Permission Cards (All start as Not Configured) -->
+    <article class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-title-md text-on-surface">SMS Access</span>
+        <span class="perm-badge px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Not Configured</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">Reads incoming SMS triggers and sends automated replies from your device.</p>
+      <details class="text-body-sm text-on-surface-muted">
+        <summary class="font-label text-label-sm text-secondary cursor-pointer">Learn More</summary>
+        <p class="mt-1.5">Adsscope only processes messages matching your active rules. Personal OTPs and bank alerts are ignored.</p>
+      </details>
+      <button type="button" class="perm-btn self-start min-h-[40px] px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">Configure Permission</button>
+    </article>
+
+    <article class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-title-md text-on-surface">Phone &amp; Call-State Access</span>
+        <span class="perm-badge px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Not Configured</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">Detects incoming, missed, rejected, outgoing, and unanswered call events.</p>
+      <details class="text-body-sm text-on-surface-muted">
+        <summary class="font-label text-label-sm text-secondary cursor-pointer">Learn More</summary>
+        <p class="mt-1.5">Used solely to detect call state transitions; Adsscope never records call audio.</p>
+      </details>
+      <button type="button" class="perm-btn self-start min-h-[40px] px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">Configure Permission</button>
+    </article>
+
+    <article class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-title-md text-on-surface">Notification Access</span>
+        <span class="perm-badge px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Not Configured</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">Shows delivery status, quota alerts, and active background service indicators.</p>
+      <details class="text-body-sm text-on-surface-muted">
+        <summary class="font-label text-label-sm text-secondary cursor-pointer">Learn More</summary>
+        <p class="mt-1.5">Android requires a persistent notification when background call/SMS automation is active.</p>
+      </details>
+      <button type="button" class="perm-btn self-start min-h-[40px] px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">Configure Permission</button>
+    </article>
+
+    <article class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-title-md text-on-surface">Contacts Access (Optional)</span>
+        <span class="perm-badge px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-sm">Not Configured</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">Optional: displays saved customer names in Activity History and lets you exclude saved contacts.</p>
+      <details class="text-body-sm text-on-surface-muted">
+        <summary class="font-label text-label-sm text-secondary cursor-pointer">Learn More</summary>
+        <p class="mt-1.5">You can skip this permission and still use all SMS, WhatsApp, and Call automations.</p>
+      </details>
+      <button type="button" class="perm-btn self-start min-h-[40px] px-3.5 py-1.5 rounded-sm bg-surface-elevated border border-outline text-on-surface font-label text-label-md">Configure Permission</button>
+    </article>
+
+    <article class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-title text-title-md text-on-surface">Background Activity Guidance</span>
+        <span class="perm-badge px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Not Configured</span>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-muted">Allow unrestricted battery usage so automations run reliably when your screen is off.</p>
+      <details class="text-body-sm text-on-surface-muted">
+        <summary class="font-label text-label-sm text-secondary cursor-pointer">Learn More</summary>
+        <p class="mt-1.5">Opens Android Battery Optimization settings to exempt Adsscope from sleep restrictions.</p>
+      </details>
+      <button type="button" class="perm-btn self-start min-h-[40px] px-3.5 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md">Configure Permission</button>
+    </article>
+
+    <a href="../setup-whatsapp/SetupWhatsapp.html" class="mt-2 w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center">
+      Continue
+    </a>
+  </main>
+
+  <script>
+    document.querySelectorAll('.perm-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('article');
+        const badge = card.querySelector('.perm-badge');
+        badge.textContent = 'Configured (Demo)';
+        badge.className = 'perm-badge px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        btn.textContent = 'Configured';
+        btn.className = 'perm-btn self-start min-h-[40px] px-3.5 py-1.5 rounded-sm bg-surface-elevated border border-outline text-on-surface font-label text-label-md';
+      });
+    });
+  </script>
+
+
+</body></html>

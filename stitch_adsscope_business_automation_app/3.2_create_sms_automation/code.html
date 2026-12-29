@@ -1,0 +1,333 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Create SMS Automation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex items-center gap-3">
+    <a href="../sms-dashboard/SmsDashboard.html" aria-label="Back to SMS Dashboard" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <h1 class="font-headline text-title-lg text-on-background" data-design-text-token="title-lg">Create SMS Automation</h1>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-5">
+    <!-- Step Progress Indicator -->
+    <div class="flex items-center justify-between gap-2">
+      <span id="step-label" class="font-label text-label-md text-secondary" data-design-text-token="label-md">Step 1 of 4 · Basic Details</span>
+      <div class="flex items-center gap-1.5">
+        <span id="dot-1" class="w-5 h-1.5 rounded-full bg-primary"></span>
+        <span id="dot-2" class="w-2.5 h-1.5 rounded-full bg-outline"></span>
+        <span id="dot-3" class="w-2.5 h-1.5 rounded-full bg-outline"></span>
+        <span id="dot-4" class="w-2.5 h-1.5 rounded-full bg-outline"></span>
+      </div>
+    </div>
+
+    <!-- Step 1: Basic Details -->
+    <section id="step-1" class="flex flex-col gap-4">
+      <label class="w-full flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Automation name</span>
+        <input id="wiz-name" type="text" value="Customer Welcome" placeholder="e.g., Customer Welcome" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      </label>
+
+      <label class="w-full flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Description</span>
+        <input id="wiz-desc" type="text" value="Greet first-time SMS inquiries automatically" placeholder="Short description of this rule" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+      </label>
+
+      <div class="flex flex-col gap-2.5">
+        <span class="font-label text-label-md text-on-surface">Select trigger type</span>
+        <label class="p-4 rounded-lg bg-surface border border-primary flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="wiz-trigger" value="Any Incoming SMS" checked onclick="selectTriggerType(&#39;incoming&#39;)" class="text-primary focus:ring-primary bg-surface-elevated border-outline">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-on-surface">Any Incoming SMS</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Respond to every incoming customer SMS</span>
+          </div>
+        </label>
+        <label class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="wiz-trigger" value="Keyword Match" onclick="selectTriggerType(&#39;keyword&#39;)" class="text-primary focus:ring-primary bg-surface-elevated border-outline">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-on-surface">Keyword Match</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Trigger when message matches specific keywords</span>
+          </div>
+        </label>
+        <label class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="wiz-trigger" value="Business Hours Condition" onclick="selectTriggerType(&#39;hours&#39;)" class="text-primary focus:ring-primary bg-surface-elevated border-outline">
+          <div class="flex flex-col gap-0.5">
+            <span class="font-title text-title-md text-on-surface">Business Hours Condition</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Send replies based on store schedule</span>
+          </div>
+        </label>
+      </div>
+
+      <button type="button" onclick="goStep(2)" class="mt-2 inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">
+        <span>Next: Configure Trigger</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </section>
+
+    <!-- Step 2: Configure Trigger -->
+    <section id="step-2" hidden class="flex flex-col gap-4">
+      <div id="cfg-incoming" class="p-4 rounded-lg bg-surface border border-outline-variant flex items-start gap-3">
+        <span class="material-symbols-outlined text-[20px] text-secondary mt-0.5" aria-hidden="true">sms</span>
+        <div class="flex flex-col gap-1">
+          <span class="font-title text-title-md text-on-surface">Any Incoming SMS</span>
+          <p class="font-body text-body-sm text-on-surface-muted">Respond to incoming SMS from customers automatically whenever a new message arrives.</p>
+        </div>
+      </div>
+
+      <div id="cfg-keyword" hidden class="flex flex-col gap-3.5">
+        <label class="w-full flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Keyword</span>
+          <input id="wiz-keyword" type="text" value="PRICE" placeholder="e.g., PRICE, MENU" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-mono text-mono-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="p-3 rounded-md bg-surface border border-primary flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="match-cond" checked class="text-primary bg-surface-elevated border-outline">
+            <span class="font-label text-label-md text-on-surface">Contains</span>
+          </label>
+          <label class="p-3 rounded-md bg-surface border border-outline-variant flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="match-cond" class="text-primary bg-surface-elevated border-outline">
+            <span class="font-label text-label-md text-on-surface">Exact Match</span>
+          </label>
+        </div>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-center justify-between cursor-pointer">
+          <span class="font-body text-body-md text-on-surface">Case-sensitive</span>
+          <input type="checkbox" class="w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+        </label>
+      </div>
+
+      <div id="cfg-hours" hidden class="flex flex-col gap-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">Start time</span>
+            <input type="time" value="10:00" class="w-full min-h-11 px-3 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-on-surface">End time</span>
+            <input type="time" value="20:30" class="w-full min-h-11 px-3 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-mono text-mono-md">
+          </label>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Working days</span>
+          <div class="grid grid-cols-7 gap-1.5">
+            <span class="py-2 rounded-sm bg-primary text-on-primary text-center font-label text-label-sm">M</span>
+            <span class="py-2 rounded-sm bg-primary text-on-primary text-center font-label text-label-sm">T</span>
+            <span class="py-2 rounded-sm bg-primary text-on-primary text-center font-label text-label-sm">W</span>
+            <span class="py-2 rounded-sm bg-primary text-on-primary text-center font-label text-label-sm">T</span>
+            <span class="py-2 rounded-sm bg-primary text-on-primary text-center font-label text-label-sm">F</span>
+            <span class="py-2 rounded-sm bg-primary text-on-primary text-center font-label text-label-sm">S</span>
+            <span class="py-2 rounded-sm bg-surface-elevated text-on-surface-muted text-center font-label text-label-sm">S</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button type="button" onclick="goStep(1)" class="min-h-[48px] rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="goStep(3)" class="min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg">Next: Reply</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Configure Reply -->
+    <section id="step-3" hidden class="flex flex-col gap-4">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <label for="wiz-msg" class="font-label text-label-md text-on-surface">Reply message</label>
+          <span id="wiz-count" class="font-mono text-body-sm text-secondary tabular-nums">92 / 160 · 1 SMS</span>
+        </div>
+        <textarea id="wiz-msg" rows="4" oninput="syncWizReply()" class="w-full p-4 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">Welcome to Sharma Electronics! Thanks for messaging us. Our team will assist you shortly.</textarea>
+      </div>
+
+      <div class="p-3.5 rounded-lg bg-surface border border-outline-variant flex flex-col gap-1.5">
+        <span class="font-label text-label-sm text-on-surface-muted">Message preview</span>
+        <div id="wiz-preview" class="p-3 rounded-md bg-primary text-on-primary font-body text-body-md">Welcome to Sharma Electronics! Thanks for messaging us. Our team will assist you shortly.</div>
+      </div>
+
+      <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-center justify-between cursor-pointer">
+        <span class="font-title text-title-md text-on-surface">Enable automation</span>
+        <input id="wiz-enabled" type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+      </label>
+
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button type="button" onclick="goStep(2)" class="min-h-[48px] rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="goStep(4)" class="min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg">Review</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Review Automation -->
+    <section id="step-4" hidden class="flex flex-col gap-4">
+      <div class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+        <div class="flex justify-between gap-2">
+          <span class="font-body text-body-sm text-on-surface-muted">Automation name</span>
+          <span id="rev-name" class="font-label text-label-md text-on-surface">Customer Welcome</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="font-body text-body-sm text-on-surface-muted">Selected trigger</span>
+          <span id="rev-trigger" class="font-label text-label-md text-secondary">Any Incoming SMS</span>
+        </div>
+        <div class="flex justify-between gap-2">
+          <span class="font-body text-body-sm text-on-surface-muted">Status</span>
+          <span id="rev-status" class="font-label text-label-md text-success">Active on save</span>
+        </div>
+        <div class="pt-2 border-t border-outline-variant flex flex-col gap-1">
+          <span class="font-body text-body-sm text-on-surface-muted">Reply message</span>
+          <p id="rev-msg" class="font-body text-body-md text-on-surface"></p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="goStep(3)" class="min-h-[48px] rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="goStep(5)" class="min-h-[48px] rounded-md bg-primary text-on-primary font-label text-label-lg">Save Automation</button>
+      </div>
+    </section>
+
+    <!-- Save Confirmation -->
+    <section id="step-5" hidden class="py-8 flex flex-col items-center text-center gap-4">
+      <div class="w-16 h-16 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-[32px]" aria-hidden="true">check_circle</span>
+      </div>
+      <h2 class="font-headline text-headline-lg text-on-background">Automation Saved!</h2>
+      <p class="font-body text-body-md text-on-surface-muted">Your SMS automation rule is ready and active in your workspace.</p>
+      <a href="../sms-automation-list/SmsAutomationList.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-md bg-primary text-on-primary font-label text-label-lg">View Automation List</a>
+      <a href="../sms-dashboard/SmsDashboard.html" class="w-full min-h-[48px] inline-flex items-center justify-center rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back to SMS Dashboard</a>
+    </section>
+  </main>
+
+  <script>
+    var currentTrig = 'incoming';
+    function selectTriggerType(t) {
+      currentTrig = t;
+      document.getElementById('cfg-incoming').hidden = t !== 'incoming';
+      document.getElementById('cfg-keyword').hidden = t !== 'keyword';
+      document.getElementById('cfg-hours').hidden = t !== 'hours';
+    }
+    function syncWizReply() {
+      var val = document.getElementById('wiz-msg').value;
+      document.getElementById('wiz-preview').textContent = val || 'Preview...';
+      var seg = Math.max(1, Math.ceil(val.length / 160));
+      document.getElementById('wiz-count').textContent = val.length + ' / ' + (seg * 160) + ' · ' + seg + ' SMS';
+    }
+    function goStep(n) {
+      [1,2,3,4,5].forEach(function(i) {
+        document.getElementById('step-' + i).hidden = i !== n;
+      });
+      var labels = {1:'Step 1 of 4 · Basic Details',2:'Step 2 of 4 · Configure Trigger',3:'Step 3 of 4 · Configure Reply',4:'Step 4 of 4 · Review Automation',5:'Saved'};
+      document.getElementById('step-label').textContent = labels[n];
+      [1,2,3,4].forEach(function(i) {
+        var d = document.getElementById('dot-' + i);
+        d.className = i <= n ? 'w-5 h-1.5 rounded-full bg-primary' : 'w-2.5 h-1.5 rounded-full bg-outline';
+      });
+      if (n === 4) {
+        document.getElementById('rev-name').textContent = document.getElementById('wiz-name').value || 'Untitled';
+        document.getElementById('rev-trigger').textContent = currentTrig === 'incoming' ? 'Any Incoming SMS' : (currentTrig === 'keyword' ? 'Keyword Match' : 'Business Hours');
+        document.getElementById('rev-status').textContent = document.getElementById('wiz-enabled').checked ? 'Active on save' : 'Paused on save';
+        document.getElementById('rev-msg').textContent = document.getElementById('wiz-msg').value;
+      }
+    }
+  </script>
+
+
+</body></html>

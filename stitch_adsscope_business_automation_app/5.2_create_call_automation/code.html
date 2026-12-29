@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Create Call Automation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex items-center gap-3">
+    <a href="../call-event-types/CallEventTypes.html" aria-label="Back to Event Selection" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+    </a>
+    <div>
+      <h1 class="font-headline text-title-lg text-on-background">Create Call Automation</h1>
+      <p id="step-label" class="font-body text-body-sm text-secondary">Step 1 of 4 · Basic Details</p>
+    </div>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-5">
+    <!-- Step Progress -->
+    <div class="grid grid-cols-4 gap-1.5">
+      <div id="bar-1" class="h-1.5 rounded-full bg-primary"></div>
+      <div id="bar-2" class="h-1.5 rounded-full bg-outline-variant"></div>
+      <div id="bar-3" class="h-1.5 rounded-full bg-outline-variant"></div>
+      <div id="bar-4" class="h-1.5 rounded-full bg-outline-variant"></div>
+    </div>
+
+    <!-- STEP 1: Basic Details -->
+    <section id="step-1" class="flex flex-col gap-4">
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Automation name</span>
+        <input id="call-name" type="text" value="Missed Customer Call" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Description</span>
+        <input id="call-desc" type="text" value="Send immediate follow-up when a customer call is missed" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Select call event</span>
+        <select id="call-event" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+          <option value="Missed Call" selected>Missed Call</option>
+          <option value="Incoming Call">Incoming Call</option>
+          <option value="Rejected Call">Rejected Call</option>
+          <option value="Outgoing Call">Outgoing Call</option>
+          <option value="Unanswered Call">Unanswered Call</option>
+        </select>
+      </label>
+
+      <button type="button" onclick="goStep(2)" class="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">
+        <span>Next: Configure Conditions</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </section>
+
+    <!-- STEP 2: Configure Conditions -->
+    <section id="step-2" hidden class="flex flex-col gap-4">
+      <div class="flex flex-col gap-2">
+        <span class="font-label text-label-md text-on-surface">Caller filter</span>
+        <label class="p-3.5 rounded-lg bg-surface border border-primary flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="caller-filter" value="All phone numbers" checked class="text-primary focus:ring-primary">
+          <span class="font-title text-title-md text-on-surface">All phone numbers</span>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="caller-filter" value="Specific phone numbers" class="text-primary focus:ring-primary">
+          <span class="font-title text-title-md text-on-surface">Specific phone numbers</span>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="caller-filter" value="Unknown numbers only" class="text-primary focus:ring-primary">
+          <span class="font-title text-title-md text-on-surface">Unknown numbers only</span>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="caller-filter" value="Saved contacts only" class="text-primary focus:ring-primary">
+          <span class="font-title text-title-md text-on-surface">Saved contacts only</span>
+        </label>
+      </div>
+
+      <div class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-on-surface">Optional Schedule &amp; Duration</h2>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted">Start time</span>
+            <input type="text" value="10:00 AM" class="min-h-[44px] px-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-mono text-body-sm">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted">End time</span>
+            <input type="text" value="08:30 PM" class="min-h-[44px] px-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-mono text-body-sm">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-muted">Active days</span>
+          <input type="text" value="Mon, Tue, Wed, Thu, Fri, Sat" class="min-h-[44px] px-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-muted">Minimum call duration (where supported)</span>
+          <input type="text" value="0 sec (any missed call)" class="min-h-[44px] px-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-sm">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="goStep(1)" class="min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="goStep(3)" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">Next: Response</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Select Response Action -->
+    <section id="step-3" hidden class="flex flex-col gap-4">
+      <!-- Option A: SMS Auto-Reply -->
+      <div class="p-4 rounded-lg bg-surface border border-primary flex flex-col gap-3">
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="font-title text-title-md text-on-surface">Option A: SMS Auto-Reply</span>
+          <input id="sms-enabled" type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+        </label>
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+            <span>Message editor</span>
+            <span id="sms-count" class="font-mono">83 / 160 · 1 SMS</span>
+          </div>
+          <textarea id="sms-msg" rows="3" oninput="syncSms()" class="w-full p-3.5 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">Sorry we missed your call at Sharma Electronics! We will call you back shortly.</textarea>
+        </div>
+        <div class="p-3 rounded-md bg-surface-subtle border border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-muted block mb-1">SMS Preview</span>
+          <p id="sms-preview" class="font-body text-body-sm text-on-surface">Sorry we missed your call at Sharma Electronics! We will call you back shortly.</p>
+        </div>
+      </div>
+
+      <!-- Option B: WhatsApp Response -->
+      <div class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+        <label class="flex items-center justify-between cursor-pointer">
+          <span class="font-title text-title-md text-on-surface">Option B: WhatsApp Response</span>
+          <input id="wa-enabled" type="checkbox" class="w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+        </label>
+        <div class="flex items-center justify-between text-body-sm">
+          <span class="text-on-surface-muted">Connected Business Number</span>
+          <span class="font-mono text-secondary">+91 98765 43210 (demo)</span>
+        </div>
+        <textarea id="wa-msg" rows="2" class="w-full p-3.5 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">Hi! We noticed we missed your call at Sharma Electronics. Reply here if you need assistance.</textarea>
+        <div class="p-3 rounded-md bg-warning-container text-on-warning-container font-body text-body-sm">
+          WhatsApp API messaging may require customer consent, an eligible messaging window, or an approved Meta template depending on the use case.
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="goStep(2)" class="min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="goStep(4)" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">Next: Review</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: Review Automation -->
+    <section id="step-4" hidden class="flex flex-col gap-4">
+      <div class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-on-surface">Review Call Automation</h2>
+        <div class="flex justify-between gap-2 text-body-sm">
+          <span class="text-on-surface-muted">Name</span>
+          <span id="rev-name" class="text-on-surface font-medium">Missed Customer Call</span>
+        </div>
+        <div class="flex justify-between gap-2 text-body-sm">
+          <span class="text-on-surface-muted">Call Event</span>
+          <span id="rev-event" class="text-secondary font-medium">Missed Call</span>
+        </div>
+        <div class="flex justify-between gap-2 text-body-sm">
+          <span class="text-on-surface-muted">Conditions</span>
+          <span id="rev-cond" class="text-on-surface font-medium">All phone numbers</span>
+        </div>
+        <div class="flex justify-between gap-2 text-body-sm">
+          <span class="text-on-surface-muted">Response Channel</span>
+          <span id="rev-chan" class="text-on-surface font-medium">SMS Auto-Reply</span>
+        </div>
+        <div class="pt-2 border-t border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-muted">Message Content</span>
+          <p id="rev-msg" class="font-body text-body-sm text-on-surface mt-1"></p>
+        </div>
+      </div>
+
+      <label class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between cursor-pointer">
+        <span class="font-title text-title-md text-on-surface">Enable automation</span>
+        <input type="checkbox" checked class="w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary">
+      </label>
+
+      <div id="save-confirm" hidden class="p-4 rounded-lg bg-success-container text-on-success-container flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-title text-title-md">Call Automation Saved!</span>
+        </div>
+        <p class="font-body text-body-sm">Your rule is ready in the Call Automation List.</p>
+        <a href="../call-automation-list/CallAutomationList.html" class="mt-1 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">View Call Automations</a>
+      </div>
+
+      <div id="save-actions" class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="goStep(3)" class="min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="saveRule()" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">Save Automation</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var labels = ['', 'Step 1 of 4 · Basic Details', 'Step 2 of 4 · Configure Conditions', 'Step 3 of 4 · Select Response Action', 'Step 4 of 4 · Review Automation'];
+    function goStep(n) {
+      for (var i = 1; i <= 4; i++) {
+        document.getElementById('step-' + i).hidden = (i !== n);
+        document.getElementById('bar-' + i).className = 'h-1.5 rounded-full ' + (i <= n ? 'bg-primary' : 'bg-outline-variant');
+      }
+      document.getElementById('step-label').textContent = labels[n];
+      if (n === 4) {
+        document.getElementById('rev-name').textContent = document.getElementById('call-name').value;
+        document.getElementById('rev-event').textContent = document.getElementById('call-event').value;
+        var cond = document.querySelector('input[name="caller-filter"]:checked');
+        document.getElementById('rev-cond').textContent = cond ? cond.value : 'All phone numbers';
+        var smsOn = document.getElementById('sms-enabled').checked;
+        var waOn = document.getElementById('wa-enabled').checked;
+        document.getElementById('rev-chan').textContent = smsOn && waOn ? 'SMS + WhatsApp' : (waOn ? 'WhatsApp Response' : 'SMS Auto-Reply');
+        document.getElementById('rev-msg').textContent = smsOn ? document.getElementById('sms-msg').value : document.getElementById('wa-msg').value;
+      }
+    }
+    function syncSms() {
+      var val = document.getElementById('sms-msg').value;
+      var segs = Math.max(1, Math.ceil(val.length / 160));
+      document.getElementById('sms-preview').textContent = val;
+      document.getElementById('sms-count').textContent = val.length + ' / 160 · ' + segs + ' SMS';
+    }
+    function saveRule() {
+      document.getElementById('save-confirm').hidden = false;
+      document.getElementById('save-actions').hidden = true;
+    }
+  </script>
+
+
+</body></html>

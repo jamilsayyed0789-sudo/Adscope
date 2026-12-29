@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Billing &amp; Usage Alerts</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="../usage/Usage.html" aria-label="Back to My Subscription" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-lg text-on-background">Billing &amp; Usage Alerts</h1>
+    </div>
+    <button id="mark-read-btn" type="button" class="px-3 py-1.5 rounded-full bg-surface border border-outline-variant font-label text-label-sm text-secondary min-h-[36px]">Mark all read</button>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-4">
+    <!-- Filter Chips -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Alert categories">
+      <button type="button" data-filter="all" class="alert-filter min-h-[40px] px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0">All (7)</button>
+      <button type="button" data-filter="usage" class="alert-filter min-h-[40px] px-4 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-muted font-label text-label-md shrink-0">SMS Usage</button>
+      <button type="button" data-filter="billing" class="alert-filter min-h-[40px] px-4 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-muted font-label text-label-md shrink-0">Billing</button>
+      <button type="button" data-filter="whatsapp" class="alert-filter min-h-[40px] px-4 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-muted font-label text-label-md shrink-0">WhatsApp</button>
+    </div>
+
+    <!-- Alert Cards List -->
+    <section id="alerts-list" class="flex flex-col gap-3">
+      <!-- 1. SMS quota exhausted -->
+      <article data-category="usage" class="alert-card p-4 rounded-lg bg-error-container/60 border border-error/50 flex flex-col gap-2.5">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-on-error-container text-[22px] mt-0.5" aria-hidden="true">block</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-error-container">SMS quota exhausted</h2>
+              <span class="unread-dot w-2 h-2 rounded-full bg-error shrink-0" aria-label="Unread"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-error-container/90 mt-1">Your SMS allowance has been exhausted. Outgoing SMS auto-replies are paused until you upgrade or renew.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-body text-body-sm text-on-error-container/75">Today, 11:20 AM</span>
+          <a href="../plan-comparison/PlanComparison.html" class="px-3 py-1.5 rounded-md bg-primary text-on-primary font-label text-label-sm">Upgrade Plan</a>
+        </div>
+      </article>
+
+      <!-- 2. 90% SMS usage reached -->
+      <article data-category="usage" class="alert-card p-4 rounded-lg bg-surface border border-warning/40 flex flex-col gap-2">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-warning text-[22px] mt-0.5" aria-hidden="true">notification_important</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface">90% SMS usage reached</h2>
+              <span class="unread-dot w-2 h-2 rounded-full bg-warning shrink-0" aria-label="Unread"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1">450 of 500 SMS credits used on your Standard Plan. Only 50 replies remaining this month.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-body text-body-sm text-on-surface-muted">Yesterday, 6:45 PM</span>
+          <a href="../sms-usage/SmsUsage.html" class="font-label text-label-sm text-secondary">View SMS Usage</a>
+        </div>
+      </article>
+
+      <!-- 3. 75% SMS usage reached -->
+      <article data-category="usage" class="alert-card p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-warning text-[22px] mt-0.5" aria-hidden="true">warning</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface">75% SMS usage reached</h2>
+              <span class="font-body text-body-sm text-on-surface-muted">2d ago</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1">You have reached 375 of 500 monthly SMS credits. Peak festive hours may increase usage.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. WhatsApp usage alert -->
+      <article data-category="whatsapp" class="alert-card p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-secondary text-[22px] mt-0.5" aria-hidden="true">chat</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface">WhatsApp usage alert</h2>
+              <span class="unread-dot w-2 h-2 rounded-full bg-secondary shrink-0" aria-label="Unread"></span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1">1,280 WhatsApp messages sent this month. Meta conversation charges apply to marketing &amp; utility templates.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="font-body text-body-sm text-on-surface-muted">3d ago</span>
+          <a href="../whatsapp-usage/WhatsappUsage.html" class="font-label text-label-sm text-secondary">WhatsApp Usage</a>
+        </div>
+      </article>
+
+      <!-- 5. Subscription renewal reminder -->
+      <article data-category="billing" class="alert-card p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-primary text-[22px] mt-0.5" aria-hidden="true">event_repeat</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface">Subscription renewal reminder</h2>
+              <span class="font-body text-body-sm text-on-surface-muted">4d ago</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1">Your Standard Plan (₹499/month) is scheduled to auto-renew on 01 Jan 2027.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Payment failed -->
+      <article data-category="billing" class="alert-card p-4 rounded-lg bg-surface border border-error/40 flex flex-col gap-2">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-on-error-container text-[22px] mt-0.5" aria-hidden="true">credit_card_off</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface">Payment failed</h2>
+              <span class="font-body text-body-sm text-on-surface-muted">15 Nov</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1">Invoice #ADS-2026-002 (₹588.82) could not be processed via UPI. Please retry payment.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-end pt-1">
+          <a href="../checkout/Checkout.html" class="font-label text-label-sm text-secondary">Retry Payment</a>
+        </div>
+      </article>
+
+      <!-- 7. Payment successful -->
+      <article data-category="billing" class="alert-card p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2">
+        <div class="flex items-start gap-3">
+          <span class="material-symbols-outlined text-success text-[22px] mt-0.5" aria-hidden="true">check_circle</span>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-title text-title-md text-on-surface">Payment successful</h2>
+              <span class="font-body text-body-sm text-on-surface-muted">01 Dec</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1">Received ₹588.82 for Standard Plan (incl. 18% GST). Invoice #ADS-2026-001 is available.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-end pt-1">
+          <a href="../payment-history/PaymentHistory.html" class="font-label text-label-sm text-secondary">View Invoice</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const filters = document.querySelectorAll('.alert-filter');
+    const cards = document.querySelectorAll('.alert-card');
+    const markReadBtn = document.getElementById('mark-read-btn');
+
+    filters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.dataset.filter;
+        filters.forEach((b) => {
+          b.className = b === btn
+            ? 'alert-filter min-h-[40px] px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md shrink-0'
+            : 'alert-filter min-h-[40px] px-4 py-1.5 rounded-full bg-surface border border-outline-variant text-on-surface-muted font-label text-label-md shrink-0';
+        });
+        cards.forEach((card) => {
+          card.hidden = cat !== 'all' && card.dataset.category !== cat;
+        });
+      });
+    });
+
+    markReadBtn.addEventListener('click', () => {
+      document.querySelectorAll('.unread-dot').forEach((dot) => dot.remove());
+      markReadBtn.textContent = 'All read';
+      markReadBtn.classList.add('opacity-60');
+    });
+  </script>
+
+
+</body></html>

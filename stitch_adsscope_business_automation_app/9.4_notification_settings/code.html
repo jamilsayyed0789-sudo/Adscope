@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Notification Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="../profile/Profile.html" aria-label="Back to Profile" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <h1 class="font-headline text-title-lg text-on-background">Notification Settings</h1>
+    </div>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-5">
+    <!-- Notification Preview -->
+    <section class="p-4 rounded-lg bg-surface-elevated border border-outline flex flex-col gap-2.5">
+      <div class="flex items-center justify-between">
+        <span class="font-label text-label-sm text-secondary uppercase tracking-wider">Android Notification Preview</span>
+        <span class="font-body text-body-sm text-on-surface-muted">now</span>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-md bg-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-on-primary text-[20px]" aria-hidden="true">bolt</span>
+        </div>
+        <div class="min-w-0">
+          <h2 id="preview-title" class="font-title text-title-md text-on-surface">SMS Auto-Reply Sent</h2>
+          <p id="preview-body" class="font-body text-body-sm text-on-surface-muted mt-0.5">Customer Welcome sent to +91 98765 43210. 180 SMS credits remaining.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Automation Alerts -->
+    <section class="flex flex-col gap-2">
+      <span class="font-label text-label-md text-on-surface-muted px-1">Automation Alerts</span>
+      <div class="rounded-lg bg-surface border border-outline-variant divide-y divide-outline-variant">
+        <label class="p-4 flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+          <div>
+            <span class="font-title text-title-md text-on-surface block">SMS automation alerts</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Notify when SMS auto-replies trigger</span>
+          </div>
+          <input type="checkbox" checked class="notif-toggle w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary" data-title="SMS Auto-Reply Sent" data-body="Customer Welcome sent to +91 98765 43210.">
+        </label>
+
+        <label class="p-4 flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+          <div>
+            <span class="font-title text-title-md text-on-surface block">WhatsApp automation alerts</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Notify on WhatsApp Business replies</span>
+          </div>
+          <input type="checkbox" checked class="notif-toggle w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary" data-title="WhatsApp Reply Delivered" data-body="Welcome template delivered to +91 98204 51230.">
+        </label>
+
+        <label class="p-4 flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+          <div>
+            <span class="font-title text-title-md text-on-surface block">Call automation alerts</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Notify on missed &amp; rejected call actions</span>
+          </div>
+          <input type="checkbox" checked class="notif-toggle w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary" data-title="Missed Call Follow-up" data-body="Auto-SMS sent after missed call from +91 99102 33412.">
+        </label>
+
+        <label class="p-4 flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+          <div>
+            <span class="font-title text-title-md text-on-surface block">Failed automation alerts</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Immediate alert if a message fails</span>
+          </div>
+          <input type="checkbox" checked class="notif-toggle w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary" data-title="Delivery Failed" data-body="SMS to +91 98111 00231 failed (DND restriction).">
+        </label>
+      </div>
+    </section>
+
+    <!-- Usage, Billing & Updates -->
+    <section class="flex flex-col gap-2">
+      <span class="font-label text-label-md text-on-surface-muted px-1">Usage, Billing &amp; Updates</span>
+      <div class="rounded-lg bg-surface border border-outline-variant divide-y divide-outline-variant">
+        <label class="p-4 flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+          <div>
+            <span class="font-title text-title-md text-on-surface block">Monthly usage notifications</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Summary of monthly SMS &amp; WhatsApp volume</span>
+          </div>
+          <input type="checkbox" checked class="notif-toggle w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary" data-title="Monthly Usage Summary" data-body="320 SMS &amp; 1,280 WhatsApp messages sent in December.">
+        </label>
+
+        <label class="p-4 flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+          <div>
+            <span class="font-title text-title-md text-on-surface block">Low SMS balance warning</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Alert at 75%, 90%, and 100% quota</span>
+          </div>
+          <input type="checkbox" checked class="notif-toggle w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary" data-title="Low SMS Balance (90%)" data-body="Only 50 SMS credits remaining on your Standard Plan.">
+        </label>
+
+        <label class="p-4 flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+          <div>
+            <span class="font-title text-title-md text-on-surface block">Subscription &amp; payment notifications</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Renewals, invoices &amp; payment status</span>
+          </div>
+          <input type="checkbox" checked class="notif-toggle w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary" data-title="Renewal Reminder" data-body="Standard Plan (₹499/mo) renews on 01 Jan 2027.">
+        </label>
+
+        <label class="p-4 flex items-center justify-between gap-3 cursor-pointer min-h-[56px]">
+          <div>
+            <span class="font-title text-title-md text-on-surface block">Product updates</span>
+            <span class="font-body text-body-sm text-on-surface-muted">New automation triggers &amp; feature tips</span>
+          </div>
+          <input type="checkbox" class="notif-toggle w-5 h-5 rounded-sm bg-surface-elevated border-outline text-primary focus:ring-primary" data-title="New in Adsscope" data-body="Business hours schedules now support holiday overrides.">
+        </label>
+      </div>
+    </section>
+
+    <div id="notif-saved" hidden class="p-3 rounded-md bg-success-container border border-success/40 text-on-success-container font-label text-label-md text-center">
+      Notification preferences updated!
+    </div>
+  </main>
+
+  <script>
+    const previewTitle = document.getElementById('preview-title');
+    const previewBody = document.getElementById('preview-body');
+    const saved = document.getElementById('notif-saved');
+
+    document.querySelectorAll('.notif-toggle').forEach((toggle) => {
+      toggle.addEventListener('change', () => {
+        previewTitle.textContent = toggle.dataset.title;
+        previewBody.textContent = toggle.checked
+          ? toggle.dataset.body
+          : `${toggle.dataset.title} notifications muted.`;
+        saved.hidden = false;
+      });
+    });
+  </script>
+
+
+</body></html>

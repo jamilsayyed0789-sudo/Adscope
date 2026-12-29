@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Setup Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-md bg-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px] text-on-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+      </span>
+      <div>
+        <h1 class="font-headline text-title-lg text-on-background">Welcome, Rajesh</h1>
+        <p class="font-body text-body-sm text-on-surface-muted">Sharma Electronics</p>
+      </div>
+    </div>
+    <a href="../billing-alerts/BillingAlerts.html" aria-label="Alerts" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+    </a>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-5">
+    <!-- Setup Progress Card -->
+    <section class="p-4 rounded-lg bg-primary-container border border-primary/40 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <span class="font-label text-label-sm text-secondary uppercase tracking-wider">First-Time Setup</span>
+          <h2 class="font-headline text-title-lg text-on-primary-container mt-0.5">2 of 5 completed</h2>
+        </div>
+        <span class="font-mono text-title-md text-on-primary-container tabular-nums">40%</span>
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-surface overflow-hidden">
+        <div class="h-full rounded-full bg-secondary w-[40%]"></div>
+      </div>
+      <p class="font-body text-body-sm text-on-primary-container/85">Finish the remaining steps below to activate all your business automations.</p>
+      <a href="../setup-whatsapp/SetupWhatsapp.html" class="w-full min-h-[44px] px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-2">
+        <span>Continue Setup</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+
+    <!-- Setup Checklist -->
+    <section class="flex flex-col gap-2">
+      <span class="font-label text-label-md text-on-surface-muted px-1">Setup Checklist</span>
+      <div class="rounded-lg bg-surface border border-outline-variant divide-y divide-outline-variant">
+        <!-- 1. Complete business profile (Done) -->
+        <a href="../setup-business/SetupBusiness.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-success text-[22px]" aria-hidden="true">check_circle</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Complete business profile</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Sharma Electronics saved</span>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Done</span>
+        </a>
+
+        <!-- 2. Configure SMS (Done) -->
+        <a href="../setup-sms/SetupSms.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-success text-[22px]" aria-hidden="true">check_circle</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Configure SMS</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Default reply template ready</span>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Done</span>
+        </a>
+
+        <!-- 3. Connect WhatsApp Business (Pending) -->
+        <a href="../setup-whatsapp/SetupWhatsapp.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-on-surface-muted text-[22px]" aria-hidden="true">radio_button_unchecked</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Connect WhatsApp Business</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Link official Meta Business account</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- 4. Configure call automation (Pending) -->
+        <a href="../create-call-automation/CreateCallAutomation.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-on-surface-muted text-[22px]" aria-hidden="true">radio_button_unchecked</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Configure call automation</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Set missed &amp; rejected call replies</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- 5. Review permissions (Pending) -->
+        <a href="../setup-permissions/SetupPermissions.html" class="p-4 flex items-center justify-between gap-3 hover:bg-surface-elevated">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-warning text-[22px]" aria-hidden="true">pending</span>
+            <div>
+              <span class="font-title text-title-md text-on-surface block">Review permissions</span>
+              <span class="font-body text-body-sm text-on-surface-muted">Grant Android SMS &amp; Phone access</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-on-surface-muted text-[20px]" aria-hidden="true">chevron_right</span>
+        </a>
+      </div>
+    </section>
+
+    <a href="../dashboard/Dashboard.html" class="text-center font-label text-label-md text-secondary py-1">
+      View Full Dashboard Preview
+    </a>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav aria-label="Primary" class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline-variant px-1 py-2 grid grid-cols-5">
+    <a href="../first-time-dashboard/FirstTimeDashboard.html" class="flex flex-col items-center justify-center gap-1 py-1 text-secondary">
+      <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+      <span class="font-label text-label-sm">Home</span>
+    </a>
+    <a href="../automations/Automations.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bolt</span>
+      <span class="font-label text-label-sm">Automations</span>
+    </a>
+    <a href="../activity/Activity.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">history</span>
+      <span class="font-label text-label-sm">Activity</span>
+    </a>
+    <a href="../usage/Usage.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">bar_chart</span>
+      <span class="font-label text-label-sm">Usage</span>
+    </a>
+    <a href="../profile/Profile.html" class="flex flex-col items-center justify-center gap-1 py-1 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+      <span class="font-label text-label-sm">Profile</span>
+    </a>
+  </nav>
+
+
+</body></html>

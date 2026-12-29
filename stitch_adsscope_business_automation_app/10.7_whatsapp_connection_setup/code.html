@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Connect WhatsApp Business</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] flex flex-col justify-between pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex flex-col gap-2.5">
+    <div class="flex items-center justify-between">
+      <a href="../setup-permissions/SetupPermissions.html" aria-label="Back" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <span class="font-mono text-label-sm text-secondary">Step 4 of 5</span>
+      <a href="../setup-sms/SetupSms.html" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Skip</a>
+    </div>
+    <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden">
+      <div class="h-full rounded-full bg-primary w-[80%]"></div>
+    </div>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-5 flex-1">
+    <div>
+      <h1 class="font-headline text-headline-lg text-on-background">Connect WhatsApp Business</h1>
+      <p class="font-body text-body-md text-on-surface-muted mt-1">Connect an eligible WhatsApp Business account through the official Meta WhatsApp Business Platform.</p>
+    </div>
+
+    <!-- Connection Status Card -->
+    <section class="p-4 rounded-lg bg-surface border border-outline-variant flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-lg bg-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-on-secondary-container text-[24px]" aria-hidden="true">chat</span>
+        </div>
+        <div>
+          <span class="font-title text-title-md text-on-surface block">Meta WhatsApp Platform</span>
+          <span class="font-body text-body-sm text-on-surface-muted">Official Cloud API integration</span>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Not Connected</span>
+    </section>
+
+    <!-- Setup Instructions & Policies -->
+    <section class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+      <h2 class="font-title text-title-md text-on-surface">Before You Connect</h2>
+      <ul class="flex flex-col gap-2.5 font-body text-body-sm text-on-surface-muted">
+        <li class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">verified</span>
+          <span>Adsscope uses the official Meta WhatsApp Business Platform.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5" aria-hidden="true">business</span>
+          <span>You must connect an eligible Meta Business account and phone number.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-warning text-[18px] mt-0.5" aria-hidden="true">qr_code_scanner</span>
+          <span>QR-based WhatsApp Web linking is not supported.</span>
+        </li>
+        <li class="flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">policy</span>
+          <span>Approved message templates, customer consent, and Meta messaging policies apply.</span>
+        </li>
+      </ul>
+    </section>
+
+    <button id="connect-wa-btn" type="button" class="w-full min-h-[48px] px-5 py-3 rounded-md bg-secondary text-on-secondary font-label text-label-lg flex items-center justify-center gap-2">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+      <span>Connect WhatsApp Business</span>
+    </button>
+
+    <div id="wa-proto-notice" hidden class="p-3.5 rounded-md bg-primary-container border border-primary/40 text-on-primary-container font-body text-body-sm">
+      Prototype notice: Meta Business OAuth flow opens in the production Android app. Status remains <strong>Not Connected</strong> until a live business account is linked.
+    </div>
+  </main>
+
+  <footer class="px-4 pt-3 flex flex-col gap-2.5">
+    <a href="../setup-sms/SetupSms.html" class="w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center">
+      Continue to SMS Setup
+    </a>
+  </footer>
+
+  <script>
+    document.getElementById('connect-wa-btn').addEventListener('click', () => {
+      document.getElementById('wa-proto-notice').hidden = false;
+    });
+  </script>
+
+
+</body></html>

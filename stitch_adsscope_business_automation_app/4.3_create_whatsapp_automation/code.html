@@ -1,0 +1,358 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adsscope — Create WhatsApp Automation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B1020',
+        'on-background': '#FFFFFF',
+        'surface': '#151D30',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1C263F',
+        'on-surface-elevated': '#FFFFFF',
+        'surface-subtle': '#111829',
+        'on-surface-muted': '#9CA3AF',
+        'primary': '#635BFF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E1B4B',
+        'on-primary-container': '#E2DFFF',
+        'secondary': '#00C2A8',
+        'on-secondary': '#00201B',
+        'secondary-container': '#00382F',
+        'on-secondary-container': '#65FADE',
+        'success': '#22C55E',
+        'on-success': '#002109',
+        'success-container': '#052E16',
+        'on-success-container': '#6BFF8F',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#451A03',
+        'on-warning-container': '#FFDDB8',
+        'error': '#EF4444',
+        'on-error': '#410004',
+        'error-container': '#450A0A',
+        'on-error-container': '#FFDAD7',
+        'outline': '#2B354F',
+        'outline-variant': '#1E273D',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px] pb-8" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <header class="sticky top-0 z-20 bg-background border-b border-outline-variant px-4 py-3.5 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <a href="../whatsapp-dashboard/WhatsappDashboard.html" aria-label="Back to WhatsApp Dashboard" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-elevated">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <h1 class="font-headline text-title-lg text-on-background">Create Automation</h1>
+        <p id="step-label" class="font-body text-body-sm text-secondary">Step 1 of 5 · Automation Details</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="px-4 py-5 flex flex-col gap-5">
+    <!-- Step Progress Bar -->
+    <div class="grid grid-cols-5 gap-1.5">
+      <div id="bar-1" class="h-1.5 rounded-full bg-primary"></div>
+      <div id="bar-2" class="h-1.5 rounded-full bg-outline-variant"></div>
+      <div id="bar-3" class="h-1.5 rounded-full bg-outline-variant"></div>
+      <div id="bar-4" class="h-1.5 rounded-full bg-outline-variant"></div>
+      <div id="bar-5" class="h-1.5 rounded-full bg-outline-variant"></div>
+    </div>
+
+    <!-- STEP 1: Automation Details -->
+    <section id="step-1" class="flex flex-col gap-4">
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Automation name</span>
+        <input id="wa-name" type="text" value="Product Enquiry" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-on-surface">Description</span>
+        <input id="wa-desc" type="text" value="Send product catalog &amp; price list when customers ask" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+      </label>
+
+      <div class="flex flex-col gap-2.5">
+        <span class="font-label text-label-md text-on-surface">Select trigger type</span>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="wa-trigger" value="Incoming Customer Message" class="text-primary focus:ring-primary bg-surface-elevated border-outline">
+          <span class="font-title text-title-md text-on-surface">Incoming Customer Message</span>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-primary flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="wa-trigger" value="Keyword Match" checked class="text-primary focus:ring-primary bg-surface-elevated border-outline">
+          <span class="font-title text-title-md text-on-surface">Keyword Match</span>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="wa-trigger" value="Welcome Message" class="text-primary focus:ring-primary bg-surface-elevated border-outline">
+          <span class="font-title text-title-md text-on-surface">Welcome Message</span>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="wa-trigger" value="Away Message" class="text-primary focus:ring-primary bg-surface-elevated border-outline">
+          <span class="font-title text-title-md text-on-surface">Away Message</span>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-center gap-3 cursor-pointer">
+          <input type="radio" name="wa-trigger" value="Business Hours Condition" class="text-primary focus:ring-primary bg-surface-elevated border-outline">
+          <span class="font-title text-title-md text-on-surface">Business Hours Condition</span>
+        </label>
+      </div>
+
+      <button type="button" onclick="goStep(2)" class="inline-flex items-center justify-center gap-2 w-full min-h-[48px] px-5 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">
+        <span>Next: Configure Trigger</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </button>
+    </section>
+
+    <!-- STEP 2: Trigger Configuration -->
+    <section id="step-2" hidden class="flex flex-col gap-4">
+      <div class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-on-surface">Keyword Match Settings</h2>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-on-surface">Enter keyword(s)</span>
+          <input id="wa-keyword" type="text" value="PRICE, CATALOG" class="w-full min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="p-3 rounded-md bg-surface-elevated border border-primary flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="match-mode" checked class="text-primary focus:ring-primary">
+            <span class="font-label text-label-md text-on-surface">Contains</span>
+          </label>
+          <label class="p-3 rounded-md bg-surface-elevated border border-outline flex items-center gap-2 cursor-pointer">
+            <input type="radio" name="match-mode" class="text-primary focus:ring-primary">
+            <span class="font-label text-label-md text-on-surface">Exact match</span>
+          </label>
+        </div>
+        <label class="flex items-center justify-between pt-2 border-t border-outline-variant cursor-pointer">
+          <span class="font-body text-body-md text-on-surface">Case-sensitive matching</span>
+          <input type="checkbox" class="rounded text-primary focus:ring-primary bg-surface-elevated border-outline">
+        </label>
+      </div>
+
+      <div class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+        <h3 class="font-title text-title-md text-on-surface">Business Hours Schedule</h3>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted">Opening time</span>
+            <input type="text" value="10:00 AM" class="min-h-[44px] px-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-mono text-body-sm">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface-muted">Closing time</span>
+            <input type="text" value="08:30 PM" class="min-h-[44px] px-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-mono text-body-sm">
+          </label>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-muted">Working days: Mon – Sat · Outside-hours response enabled.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="goStep(1)" class="min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="goStep(3)" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">Next: Reply</button>
+      </div>
+    </section>
+
+    <!-- STEP 3: Reply Message Editor -->
+    <section id="step-3" hidden class="flex flex-col gap-4">
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center justify-between">
+          <label for="wa-msg" class="font-label text-label-md text-on-surface">Reply message</label>
+          <span id="wa-char" class="font-mono text-body-sm text-on-surface-muted">116 / 1024</span>
+        </div>
+        <textarea id="wa-msg" rows="4" oninput="syncPreview()" class="w-full p-4 rounded-md bg-surface-elevated border border-outline text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">Namaste! Thanks for contacting Sharma Electronics. View our latest price list &amp; offers here: sharmacatalog.in/offers</textarea>
+      </div>
+
+      <div class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-2">
+        <span class="font-label text-label-sm text-on-surface-muted">WhatsApp Preview</span>
+        <div id="wa-bubble" class="p-3.5 rounded-lg bg-secondary-container text-on-secondary-container font-body text-body-md text-pretty">
+          Namaste! Thanks for contacting Sharma Electronics. View our latest price list &amp; offers here: sharmacatalog.in/offers
+        </div>
+        <span class="font-mono text-body-sm text-on-surface-muted self-end">10:42 AM ✓✓</span>
+      </div>
+
+      <div class="p-3.5 rounded-lg bg-warning-container text-on-warning-container font-body text-body-sm">
+        Meta template approval is required for proactive messages sent outside the 24-hour customer service window.
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="goStep(2)" class="min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="goStep(4)" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">Next: Category</button>
+      </div>
+    </section>
+
+    <!-- STEP 4: Message Category Info -->
+    <section id="step-4" hidden class="flex flex-col gap-4">
+      <div class="flex flex-col gap-2.5">
+        <span class="font-label text-label-md text-on-surface">Select Meta message category</span>
+        <label class="p-3.5 rounded-lg bg-surface border border-primary flex items-start gap-3 cursor-pointer">
+          <input type="radio" name="wa-cat" value="Service" checked class="mt-1 text-primary focus:ring-primary">
+          <div>
+            <span class="font-title text-title-md text-on-surface">Service</span>
+            <p class="font-body text-body-sm text-on-surface-muted">Replies to customer-initiated inquiries within 24 hours.</p>
+          </div>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-start gap-3 cursor-pointer">
+          <input type="radio" name="wa-cat" value="Utility" class="mt-1 text-primary focus:ring-primary">
+          <div>
+            <span class="font-title text-title-md text-on-surface">Utility</span>
+            <p class="font-body text-body-sm text-on-surface-muted">Order confirmations, delivery alerts, and billing updates.</p>
+          </div>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-start gap-3 cursor-pointer">
+          <input type="radio" name="wa-cat" value="Marketing" class="mt-1 text-primary focus:ring-primary">
+          <div>
+            <span class="font-title text-title-md text-on-surface">Marketing</span>
+            <p class="font-body text-body-sm text-on-surface-muted">Promotions, festival offers, and product announcements.</p>
+          </div>
+        </label>
+        <label class="p-3.5 rounded-lg bg-surface border border-outline-variant flex items-start gap-3 cursor-pointer">
+          <input type="radio" name="wa-cat" value="Authentication" class="mt-1 text-primary focus:ring-primary">
+          <div>
+            <span class="font-title text-title-md text-on-surface">Authentication</span>
+            <p class="font-body text-body-sm text-on-surface-muted">One-time passcodes (OTP) and login verification.</p>
+          </div>
+        </label>
+      </div>
+
+      <div class="p-3.5 rounded-lg bg-error-container text-on-error-container font-body text-body-sm">
+        Important: Do not classify promotional or marketing messages as Service or Utility. Meta enforces category accuracy and may pause misclassified templates.
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="goStep(3)" class="min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="goStep(5)" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">Next: Review</button>
+      </div>
+    </section>
+
+    <!-- STEP 5: Review & Save Automation -->
+    <section id="step-5" hidden class="flex flex-col gap-4">
+      <div class="p-4 rounded-lg bg-surface border border-outline-variant flex flex-col gap-3">
+        <h2 class="font-title text-title-md text-on-surface">Review Automation</h2>
+        <div class="flex justify-between gap-2 text-body-sm">
+          <span class="text-on-surface-muted">Name</span>
+          <span id="rev-name" class="text-on-surface font-medium">Product Enquiry</span>
+        </div>
+        <div class="flex justify-between gap-2 text-body-sm">
+          <span class="text-on-surface-muted">Trigger</span>
+          <span id="rev-trigger" class="text-secondary font-medium">Keyword Match</span>
+        </div>
+        <div class="flex justify-between gap-2 text-body-sm">
+          <span class="text-on-surface-muted">Category</span>
+          <span id="rev-cat" class="text-on-surface font-medium">Service</span>
+        </div>
+        <div class="pt-2 border-t border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-muted">Reply Preview</span>
+          <p id="rev-msg" class="font-body text-body-sm text-on-surface mt-1"></p>
+        </div>
+      </div>
+
+      <div id="save-confirm" hidden class="p-4 rounded-lg bg-success-container text-on-success-container flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-title text-title-md">Automation Saved!</span>
+        </div>
+        <p class="font-body text-body-sm">Your WhatsApp automation is now active on +91 98765 43210 (demo).</p>
+        <a href="../whatsapp-automation-list/WhatsappAutomationList.html" class="mt-1 inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md">View All Automations</a>
+      </div>
+
+      <div id="save-actions" class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="goStep(4)" class="min-h-[48px] px-4 py-3 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg">Back</button>
+        <button type="button" onclick="saveAutomation()" class="min-h-[48px] px-4 py-3 rounded-md bg-primary text-on-primary font-label text-label-lg">Save Automation</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    var titles = ['', 'Step 1 of 5 · Automation Details', 'Step 2 of 5 · Trigger Configuration', 'Step 3 of 5 · Reply Message Editor', 'Step 4 of 5 · Message Category', 'Step 5 of 5 · Review & Save'];
+    function goStep(n) {
+      for (var i = 1; i <= 5; i++) {
+        document.getElementById('step-' + i).hidden = (i !== n);
+        document.getElementById('bar-' + i).className = 'h-1.5 rounded-full ' + (i <= n ? 'bg-primary' : 'bg-outline-variant');
+      }
+      document.getElementById('step-label').textContent = titles[n];
+      if (n === 5) {
+        document.getElementById('rev-name').textContent = document.getElementById('wa-name').value;
+        var trg = document.querySelector('input[name="wa-trigger"]:checked');
+        document.getElementById('rev-trigger').textContent = trg ? trg.value : 'Keyword Match';
+        var cat = document.querySelector('input[name="wa-cat"]:checked');
+        document.getElementById('rev-cat').textContent = cat ? cat.value : 'Service';
+        document.getElementById('rev-msg').textContent = document.getElementById('wa-msg').value;
+      }
+    }
+    function syncPreview() {
+      var val = document.getElementById('wa-msg').value;
+      document.getElementById('wa-bubble').textContent = val;
+      document.getElementById('wa-char').textContent = val.length + ' / 1024';
+    }
+    function saveAutomation() {
+      document.getElementById('save-confirm').hidden = false;
+      document.getElementById('save-actions').hidden = true;
+    }
+  </script>
+
+
+</body></html>
