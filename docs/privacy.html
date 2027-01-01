@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Adscope</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      background: #0B0D0F;
+      color: #F5F7F6;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #15191B;
+      border: 1px solid #28312D;
+      border-radius: 16px;
+      padding: 32px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      color: #F5F7F6;
+    }
+    h2 {
+      margin: 28px 0 8px;
+      font-size: 18px;
+      color: #16C784;
+    }
+    p, li {
+      color: #A3ADA8;
+      font-size: 15px;
+    }
+    .meta {
+      color: #68736D;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    a {
+      color: #16C784;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>Adscope Privacy Policy</h1>
+    <p class="meta">Effective Date: January 1, 2027</p>
+
+    <p>
+      Adscope ("we", "our", "us") provides business communication automation software
+      for Android and the official Meta WhatsApp Business Platform (Cloud API).
+      This Privacy Policy explains how we collect, use, store, and protect your data.
+    </p>
+
+    <h2>1. Information We Collect</h2>
+    <ul>
+      <li><strong>Account &amp; Business Information:</strong> Name, email address, mobile number, and business profile details provided when you create an account.</li>
+      <li><strong>WhatsApp Business Platform Metadata:</strong> WhatsApp Business Account ID (WABA ID), Phone Number ID, display phone number, webhook events, and message delivery statuses processed through Meta's official Cloud API.</li>
+      <li><strong>Automation Rules &amp; Activity Logs:</strong> Rules you configure and execution metadata (status, timestamps, masked phone numbers) used to display your dashboard and history.</li>
+      <li><strong>Device Permissions (Optional):</strong> Call-state and SIM SMS permissions are used solely on your Android device when you explicitly enable post-call SMS replies.</li>
+    </ul>
+
+    <h2>2. How We Use Information</h2>
+    <ul>
+      <li>To authenticate your account and load your workspace securely.</li>
+      <li>To process incoming WhatsApp webhooks and send automated replies configured by you.</li>
+      <li>To execute post-call SIM SMS replies requested by you on your device.</li>
+      <li>To provide delivery diagnostics, usage tracking, and customer support.</li>
+    </ul>
+
+    <h2>3. Data Security</h2>
+    <p>
+      We store account data in Supabase PostgreSQL protected by Row Level Security (RLS)
+      so each customer can access only their own records. Meta WhatsApp access tokens are
+      stored strictly on the backend in encrypted form (AES-256-GCM) and are never exposed
+      to the mobile client.
+    </p>
+
+    <h2>4. Data Sharing</h2>
+    <p>
+      We do not sell your personal data. Data is shared only with required infrastructure
+      providers (Supabase for authentication/database hosting and Meta Platforms for
+      official WhatsApp Cloud API messaging) strictly to deliver the service.
+    </p>
+
+    <h2>5. Data Retention &amp; Deletion</h2>
+    <p>
+      You may disconnect your WhatsApp Business Account at any time inside the Adscope app
+      (<em>WhatsApp Connection → Disconnect</em>), which immediately removes your stored
+      account connection and encrypted credentials.
+    </p>
+    <p>
+      To request full deletion of your Adscope account and associated data, use the
+      <em>Privacy &amp; Account Deletion</em> screen inside the app or email us at
+      <a href="mailto:akramsayyed503@gmail.com">akramsayyed503@gmail.com</a>.
+    </p>
+
+    <h2>6. Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy, contact us at
+      <a href="mailto:akramsayyed503@gmail.com">akramsayyed503@gmail.com</a>.
+    </p>
+  </main>
+</body>
+</html>
